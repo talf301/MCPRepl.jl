@@ -568,8 +568,11 @@ function execute_repllike(
     # Evaluate the expression
     response = try
         if has_repl
-            result_pair = REPL.eval_on_backend(expr, backend)
-            result_pair.first  # Extract result from Pair{Any, Bool}
+            # eval_on_backend (Julia 1.11+) returns Pair{Any,Bool}
+            # eval_with_backend (Julia 1.10) returns Tuple (val, iserr)
+            eval_fn = isdefined(REPL, :eval_on_backend) ? REPL.eval_on_backend : REPL.eval_with_backend
+            result_pair = eval_fn(expr, backend)
+            first(result_pair)  # Works on both Pair and Tuple
         else
             # In server mode without interactive REPL, eval directly in Main
             Core.eval(Main, expr)
