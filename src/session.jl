@@ -141,7 +141,7 @@ function initialize_session!(session::MCPSession, params::Dict)
     end
 
     # Validate protocol version (we support 2024-11-05 and 2025-06-18)
-    supported_versions = ["2024-11-05", "2025-06-18"]
+    supported_versions = ["2024-11-05", "2025-06-18", "2025-11-25"]
     if !(protocol_version in supported_versions)
         session.state = UNINITIALIZED
         error(
